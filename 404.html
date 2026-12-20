@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ocioDEX</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#12121a;color:#f2f2f7;display:grid;place-items:center;min-height:100vh;padding:24px}
+main{max-width:420px;width:100%}h1{font-size:1.6rem;margin:0 0 12px}p{color:#c9c9d8;line-height:1.45}
+button,a.b{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:14px;border-radius:14px;border:0;font-size:1rem;font-weight:600;text-align:center;text-decoration:none;cursor:pointer}
+.p{background:linear-gradient(90deg,#ff7a3d,#ff3d8b);color:#fff}.s{background:#23232f;color:#f2f2f7;border:1px solid #3a3a4a}
+small{color:#8a8aa0;display:block;margin-top:14px}
+</style></head>
+<body><main>
+<h1 id="t"></h1><p id="d"></p>
+<a id="abrir" class="b p" style="display:none"></a>
+<button id="copiar" class="s" style="display:none"></button>
+<small id="n"></small>
+<script>
+// GitHub Pages enseña esta página para cualquier dirección que no existe,
+// así que sirve para /ruta/<código>, /acto/<id> y /programa/<id>.
+var L={es:{ruta:"Te invitan a una ruta en ocioDEX",rutad:"Si tienes la app, pulsa «Abrir en ocioDEX». Si no se abre, copia el enlace y pégalo en ocioDEX → Rutas → «Unirme a una ruta». El enlace vale 48 horas.",acto:"Un acto en ocioDEX",actod:"Ábrelo con la app de ocioDEX.",nada:"Página no encontrada",nadad:"Esta dirección no existe.",abrir:"Abrir en ocioDEX",copiar:"Copiar enlace",ok:"¡Enlace copiado!",nota:"ocioDEX está en beta cerrada."},
+ca:{ruta:"Et conviden a una ruta a ocioDEX",rutad:"Si tens l'app, prem «Obre a ocioDEX». Si no s'obre, copia l'enllaç i enganxa'l a ocioDEX → Rutes → «Unir-me a una ruta». L'enllaç val 48 hores.",acto:"Un acte a ocioDEX",actod:"Obre'l amb l'app d'ocioDEX.",nada:"Pàgina no trobada",nadad:"Aquesta adreça no existeix.",abrir:"Obre a ocioDEX",copiar:"Copia l'enllaç",ok:"Enllaç copiat!",nota:"ocioDEX és en beta tancada."},
+en:{ruta:"You're invited to a route on ocioDEX",rutad:"If you have the app, tap “Open in ocioDEX”. If it doesn't open, copy the link and paste it in ocioDEX → Routes → “Join a route”. The link is valid for 48 hours.",acto:"An event on ocioDEX",actod:"Open it with the ocioDEX app.",nada:"Page not found",nadad:"This address doesn't exist.",abrir:"Open in ocioDEX",copiar:"Copy link",ok:"Link copied!",nota:"ocioDEX is in closed beta."}};
+var l=(navigator.language||"es").slice(0,2);var T=L[l]||L.es;
+var m=location.pathname.match(/^\/(ruta|acto|programa)\/([^\/]+)\/?$/);
+var set=function(i,t){document.getElementById(i).textContent=t};
+if(m){
+  var esRuta=m[1]==="ruta";
+  document.title="ocioDEX";
+  set("t",esRuta?T.ruta:T.acto);set("d",esRuta?T.rutad:T.actod);
+  var a=document.getElementById("abrir");a.style.display="block";a.textContent=T.abrir;
+  a.href="intent://"+location.host+location.pathname+"#Intent;scheme=https;package=com.neurhex.ociodex;end";
+  var c=document.getElementById("copiar");c.style.display="block";c.textContent=T.copiar;
+  c.onclick=function(){var f=function(){c.textContent=T.ok};
+    if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(f)}else{f()}};
+}else{set("t",T.nada);set("d",T.nadad)}
+set("n",T.nota);
+</script>
+</main></body></html>
