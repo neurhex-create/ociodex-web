@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.neurhex.ociodex",
+      "sha256_cert_fingerprints": ["3B:AB:E8:94:F8:68:A4:61:8A:6C:21:0D:30:FC:67:8D:62:3C:AE:F2:7F:36:5F:63:AF:81:F3:19:23:81:39:7E"]
+    }
+  }
+]
