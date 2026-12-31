@@ -11,7 +11,7 @@
   main { width: 100%; max-width: 460px; background: #232327; border-radius: 28px; padding: 24px; text-align: center }
   img.cartel { width: 100%; max-height: 320px; object-fit: cover; border-radius: 18px; margin-bottom: 14px }
   h1 { font-size: 1.5rem; line-height: 1.2; margin: 6px 0 10px }
-  .marca { font-weight: 800; font-size: 1.3rem } .marca b { background: linear-gradient(90deg, #fb923c, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent }
+  .marca { display: block; width: 210px; max-width: 70%; margin: 0 auto }
   .dato { color: #fb923c; font-weight: 700; margin: 4px 0 } .suave { color: #bdbdc6 }
   .texto { text-align: left; white-space: pre-line; margin-top: 14px }
   .boton { display: block; width: 100%; border: 0; font: inherit; cursor: pointer; margin-top: 12px; padding: 14px; border-radius: 16px; font-weight: 700; text-decoration: none; color: #fff; background: linear-gradient(90deg, #fb923c, #ec4899) }
@@ -19,7 +19,7 @@
 </style>
 </head>
 <body>
-<main id="caja"><div class="marca">ocio<b>DEX</b></div><p class="suave">…</p></main>
+<main id="caja"><img class="marca" src="/marca/logo-apaisado-fondo-oscuro.svg" alt="ocioDEX"><p class="suave">…</p></main>
 <script>
 // Página de los enlaces de ocioDEX. Si la app está instalada, Android la abre
 // y esta página ni se ve. Si no, enseña lo básico y cómo conseguir la app.
@@ -147,7 +147,8 @@ function poner(etiqueta, texto, clase) {
 }
 function boton(texto, enlace, clase) { const b = poner("a", texto, "boton " + (clase || "")); b.href = enlace; }
 function foto(url) { if (/^https:\/\//.test(url || "")) { const i = new Image(); i.src = url; i.alt = ""; i.className = "cartel"; caja.prepend(i); } }
-function limpia() { caja.replaceChildren(); poner("div", "", "marca").append("ocio", Object.assign(document.createElement("b"), { textContent: "DEX" })); }
+// El logo vive en /marca: al cambiarlo allí, cambia también aquí.
+function limpia() { caja.replaceChildren(Object.assign(new Image(), { src: "/marca/logo-apaisado-fondo-oscuro.svg", alt: "ocioDEX", className: "marca" })); }
 const pedir = (ruta) => fetch(BASE + "/rest/v1/" + ruta, { headers: { apikey: CLAVE } }).then(r => r.ok ? r.json() : []);
 const dia = (d) => new Date(d).toLocaleDateString(T.hora, { weekday: "long", day: "numeric", month: "long" });
 const hora = (d) => new Date(d).toLocaleTimeString(T.hora, { hour: "2-digit", minute: "2-digit" });
